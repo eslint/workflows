@@ -3,13 +3,19 @@
   extends: ["github>eslint/workflows//.github/renovate/base.json5"],
   packageRules: [
     {
+      description: "Enable minor and patch updates for dependencies and devDependencies.",
+      matchDepTypes: ["dependencies", "devDependencies"],
+      matchPackageNames: ["!prettier"], // Pinned in the base config
+      rangeStrategy: "bump",
+    },
+    {
       description: "Update non-major dependencies.",
       matchDepTypes: ["dependencies"],
       matchUpdateTypes: ["minor", "patch"],
       automerge: true,
     },
     {
-      description: "Update non-major dev-dependencies together.",
+      description: "Update non-major devDependencies together.",
       groupName: "non-major dev-dependencies",
       groupSlug: "non-major-dev-deps",
       matchDepTypes: ["devDependencies"],
@@ -21,7 +27,6 @@
       groupName: "eslint",
       matchPackageNames: ["@eslint/**", "espree", "eslint-scope", "eslint-visitor-keys"],
       minimumReleaseAge: null, // Don't wait for these packages
-      rangeStrategy: "bump",
     },
     {
       description: "Update ESLint dev-dependencies together.",
